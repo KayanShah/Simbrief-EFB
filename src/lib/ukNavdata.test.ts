@@ -19,6 +19,13 @@ describe('UK sector file navdata', () => {
     expect(sid.points[0]!.position.lat).toBeCloseTo(51.47, 1)
   })
 
+  it('matches the 6 character name simbrief files (ELVO1M = ELVOS1M)', () => {
+    const star = findProcedure(data.procedures, 'STAR', 'EGCC', 'ELVO1M', '23R')!
+    expect(star.name).toBe('ELVOS1M')
+    expect(star.points.map((x) => x.ident)).toEqual(expect.arrayContaining(['ELVOS', 'TNT', 'QUSHI', 'DAYNE']))
+    expect(searchProcedures(data.procedures, 'ELVO1M')[0]?.name).toBe('ELVOS1M')
+  })
+
   it('lists procedures for an airport', () => {
     expect(searchProcedures(data.procedures, 'EGLL').every((p) => p.airport === 'EGLL')).toBe(true)
     expect(searchProcedures(data.procedures, 'bpk7')[0]?.name.startsWith('BPK7')).toBe(true)

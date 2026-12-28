@@ -86,12 +86,22 @@ export function mergeNavaids(primary: readonly Navaid[], extra: readonly Navaid[
   return merged
 }
 
+// navdata (and so simbrief) caps procedure names at 6 chars by cutting the
+// fix name: ELVOS1M -> ELVO1M, BPK7F stays BPK7F. sector file uses full names.
+export function shortProcedureName(name: string): string {
+  if (name.length <= 6) return name
+  const m = /^([A-Z]+)(\d[A-Z]?)$/.exec(name)
+  return m ? m[1]!.slice(0, 6 - m[2]!.length) + m[2] : name.slice(0, 6)
+}
+
+const nameMatches = (p: Procedure, q: string) => p.name === q || shortProcedureName(p.name) === q
+
 // "BPK7F", "bpk", or an airport "EGLL" to list its procedures
 export function searchProcedures(procedures: readonly Procedure[], query: string, limit = 12): Procedure[] {
   const q = query.trim().toUpperCase()
   if (q.length < 3) return []
-  const exact = procedures.filter((p) => p.name === q)
-  const prefix = procedures.filter((p) => p.name !== q && p.name.startsWith(q))
+  const exact = procedures.filter((p) => nameMatches(p, q))
+  const prefix = procedures.filter((p) => !nameMatches(p, q) && (p.name.startsWith(q) || shortProcedureName(p.name).startsWith(q)))
   const airport = q.length === 4 ? procedures.filter((p) => p.airport === q && !p.name.startsWith(q)) : []
   return [...exact, ...prefix, ...airport].slice(0, limit)
 }
@@ -104,6 +114,7 @@ export function findProcedure(
   runway: string | null,
 ): Procedure | null {
   if (!name) return null
-  const matches = procedures.filter((p) => p.type === type && p.airport === airport && p.name === name)
+  const q = name.toUpperCase()
+  const matches = procedures.filter((p) => p.type === type && p.airport === airport && nameMatches(p, q))
   return matches.find((p) => runway !== null && p.runways.includes(runway)) ?? matches[0] ?? null
 }
