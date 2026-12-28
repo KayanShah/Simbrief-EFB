@@ -1,4 +1,4 @@
-import type { Ofp } from '../types/ofp'
+import type { Ofp, WeightUnit } from '../types/ofp'
 import { percentOf } from './format'
 
 export type FuelKey = 'ramp' | 'taxi' | 'trip' | 'contingency' | 'alternate' | 'reserve'
@@ -26,4 +26,17 @@ export function fuelBreakdown(fuel: Ofp['fuel'], keys?: FuelKey[]): FuelLine[] {
     value: fuel[key],
     shareOfRamp: percentOf(fuel[key], fuel.ramp),
   }))
+}
+
+const LBS_PER_KG = 2.20462
+
+/** Every fuel figure in the target unit. Shares of ramp don't change. */
+export function convertFuel(fuel: Ofp['fuel'], unit: WeightUnit): Ofp['fuel'] {
+  if (fuel.unit === unit) return fuel
+  const factor = unit === 'lbs' ? LBS_PER_KG : 1 / LBS_PER_KG
+  const out = { ...fuel, unit }
+  for (const key of ['ramp', 'taxi', 'trip', 'contingency', 'alternate', 'reserve', 'extra', 'takeoff', 'landing'] as const) {
+    out[key] = Math.round(fuel[key] * factor)
+  }
+  return out
 }

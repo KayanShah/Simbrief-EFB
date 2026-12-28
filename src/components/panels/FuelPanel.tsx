@@ -1,21 +1,48 @@
-import { fuelBreakdown } from '../../lib/fuel'
+import { useState } from 'react'
+import { convertFuel, fuelBreakdown } from '../../lib/fuel'
 import { PLACEHOLDER, formatPercent, formatWeight } from '../../lib/format'
-import type { Ofp } from '../../types/ofp'
+import { loadFuelUnit, saveFuelUnit } from '../../lib/storage'
+import type { Ofp, WeightUnit } from '../../types/ofp'
 import { FuelBarList } from '../ofp/FuelBarList'
 import { Card } from '../ui/Card'
 import { DataList } from '../ui/DataList'
 
 export function FuelPanel({ ofp }: { ofp: Ofp | null }) {
-  const fuel = ofp?.fuel
+  // null = whatever the plan was made in
+  const [unit, setUnit] = useState<WeightUnit | null>(() => {
+    const saved = loadFuelUnit()
+    return saved === 'kg' || saved === 'lbs' ? saved : null
+  })
+  const fuel = ofp ? convertFuel(ofp.fuel, unit ?? ofp.fuel.unit) : undefined
   const lines = fuel ? fuelBreakdown(fuel) : []
   const unitLabel = fuel ? fuel.unit.toUpperCase() : PLACEHOLDER
+  const converted = ofp && fuel && fuel.unit !== ofp.fuel.unit
 
+  function pick(next: WeightUnit) {
+    setUnit(next)
+    saveFuelUnit(next)
+  }
 
   return (
     <>
       <div className="section-head">
         <h2>Fuel planning</h2>
-        <span>{fuel ? `UNITS: ${unitLabel}` : 'PLAN UNITS'}</span>
+        <span className="unit-switch-wrap">
+          {fuel ? `UNITS: ${unitLabel}${converted ? ` (PLAN ${ofp.fuel.unit.toUpperCase()})` : ''}` : 'PLAN UNITS'}
+          <span className="unit-switch" role="group" aria-label="Fuel units">
+            {(['kg', 'lbs'] as const).map((u) => (
+              <button
+                key={u}
+                type="button"
+                className={fuel?.unit === u ? 'is-active' : undefined}
+                aria-pressed={fuel?.unit === u}
+                onClick={() => pick(u)}
+              >
+                {u.toUpperCase()}
+              </button>
+            ))}
+          </span>
+        </span>
       </div>
 
       <Card title="Fuel breakdown" padded={false}>

@@ -63,6 +63,8 @@ export function mapFixes(
       legDistanceNm: positive(raw.distance),
       legTimeSec: positive(raw.time_leg),
       groundspeedKt: positive(raw.groundspeed),
+      iasKt: positive(raw.ind_airspeed),
+      mach: positive(raw.mach),
     })
   }
 

@@ -31,6 +31,13 @@ describe('verticalProfile — BAW199', () => {
     expect(rows.find((r) => r.ident === 'DE34A')?.vsEstimated).toBe(true)
   })
 
+  it('carries planned IAS and mach per fix', () => {
+    const withSpeeds = structuredClone(ofp)
+    withSpeeds.route.fixes[1] = { ...withSpeeds.route.fixes[1]!, iasKt: 250, mach: 0.62 }
+    expect(verticalProfile(withSpeeds).find((r) => r.ident === 'DE34A')).toMatchObject({ iasKt: 250, mach: 0.62 })
+    expect(rows.find((r) => r.ident === 'DE34A')?.iasKt).toBeNull()
+  })
+
   it('uses simbrief leg time when its there', () => {
     const withTimes = structuredClone(ofp)
     withTimes.route.fixes[1] = { ...withTimes.route.fixes[1]!, legTimeSec: 90, legDistanceNm: 5 }

@@ -21,6 +21,8 @@ export interface ProfileRow {
   phase: ProfilePhase
   /** transition to use when showing this altitude as ft or FL */
   transitionFt: number
+  iasKt: number | null
+  mach: number | null
 }
 
 const DEFAULT_TRANSITION_FT = 18_000
@@ -74,6 +76,8 @@ export function verticalProfile(ofp: Ofp): ProfileRow[] {
       vsEstimated: false,
       phase: 'level',
       transitionFt: ofp.origin.transitionAltFt ?? DEFAULT_TRANSITION_FT,
+      iasKt: null,
+      mach: null,
     })
   }
 
@@ -114,6 +118,8 @@ export function verticalProfile(ofp: Ofp): ProfileRow[] {
       vsEstimated: estimated,
       phase,
       transitionFt: transitions[index] ?? DEFAULT_TRANSITION_FT,
+      iasKt: fix.iasKt,
+      mach: fix.mach,
     })
 
     prevAlt = altitudeFt

@@ -41,6 +41,8 @@ export interface RawFix {
   time_leg?: RawValue
   time_total?: RawValue
   groundspeed?: RawValue
+  ind_airspeed?: RawValue
+  mach?: RawValue
 }
 
 export interface RawNavlog {

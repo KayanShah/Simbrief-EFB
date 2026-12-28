@@ -41,6 +41,9 @@ export interface RouteFix {
   legDistanceNm: number | null
   legTimeSec: number | null
   groundspeedKt: number | null
+  /** planned indicated airspeed and mach at the fix, null when not in the plan */
+  iasKt: number | null
+  mach: number | null
 }
 
 export interface StepClimb {

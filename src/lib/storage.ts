@@ -34,3 +34,7 @@ export const clearLastPilotId = () => remove(LAST_PILOT_ID_KEY)
 export const loadVatsimCid = () => read(VATSIM_CID_KEY)
 export const saveVatsimCid = (cid: string) => write(VATSIM_CID_KEY, cid)
 export const clearVatsimCid = () => remove(VATSIM_CID_KEY)
+
+const FUEL_UNIT_KEY = 'simbrief-efb:fuel-unit'
+export const loadFuelUnit = () => read(FUEL_UNIT_KEY)
+export const saveFuelUnit = (unit: string) => write(FUEL_UNIT_KEY, unit)

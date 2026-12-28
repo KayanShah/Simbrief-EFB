@@ -1569,4 +1569,35 @@ tbody tr:hover td {
 
 .align-start {
   justify-self: start;
+/* ---- kg / lbs switch ---- */
+
+.unit-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.unit-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--glass-fill);
+}
+
+.unit-switch button {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.unit-switch button.is-active {
+  background: var(--accent);
+  color: #0e151d;
 }
