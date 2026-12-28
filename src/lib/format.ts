@@ -27,10 +27,14 @@ export function formatFlightLevel(feet: number): string {
   return `FL${String(Math.round(feet / 100)).padStart(3, '0')}`
 }
 
-/** Feet below 18,000, flight level above. 6100 -> "6,100 ft", 37000 -> "FL370" */
-export function formatAltitude(feet: number): string {
+/**
+ * Feet below the transition, flight level at or above it. Defaults to the US
+ * 18,000 but pass the airport's own (EGLL is 6,000) or UK plans look wrong.
+ * 6100 -> "6,100 ft", 37000 -> "FL370"
+ */
+export function formatAltitude(feet: number, transitionFt = 18_000): string {
   if (!isValid(feet)) return PLACEHOLDER
-  return feet >= 18_000 ? formatFlightLevel(feet) : `${integer.format(feet)} ft`
+  return feet >= transitionFt ? formatFlightLevel(feet) : `${integer.format(feet)} ft`
 }
 
 /** 117312, 'kg' -> "117,312 kg" */

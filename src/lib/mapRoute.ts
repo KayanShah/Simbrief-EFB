@@ -1,5 +1,5 @@
 import type { FixKind, RouteFix, RouteSegment } from '../types/ofp'
-import type { EmptyNode, RawNavlog } from '../types/simbrief.raw'
+import type { EmptyNode, RawNavlog, RawValue } from '../types/simbrief.raw'
 import { asArray, latLon, num, str } from './raw'
 
 const FIX_KINDS: Record<string, FixKind> = {
@@ -8,6 +8,12 @@ const FIX_KINDS: Record<string, FixKind> = {
   ndb: 'navaid',
   wpt: 'waypoint',
   ltlg: 'pseudo', // toc / tod etc
+}
+
+// 0 or missing both mean we dont know
+function positive(value: RawValue | undefined): number | null {
+  const n = num(value)
+  return n > 0 ? n : null
 }
 
 interface Procedures {
@@ -54,6 +60,9 @@ export function mapFixes(
       segment,
       via,
       altitudeFt: num(raw.altitude_feet),
+      legDistanceNm: positive(raw.distance),
+      legTimeSec: positive(raw.time_leg),
+      groundspeedKt: positive(raw.groundspeed),
     })
   }
 

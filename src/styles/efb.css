@@ -1139,6 +1139,206 @@ tbody tr:hover td {
   background: rgba(255, 255, 255, 0.04);
 }
 
+/* ---- Vertical profile -------------------------------------------------- */
+
+.profile-wrap {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.profile-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--glass-strong);
+  z-index: 1;
+}
+
+.profile-table th.num,
+.profile-table td.num {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.profile-table td.phase-climb {
+  color: var(--green);
+}
+
+.profile-table td.phase-descent {
+  color: var(--accent-text);
+}
+
+.profile-table td.phase-level {
+  color: var(--dim);
+}
+
+.profile-table tr.is-passed td {
+  opacity: 0.45;
+}
+
+.profile-table tr.is-next td {
+  background: var(--accent-glow);
+}
+
+.profile-table tr.is-next td:first-child {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.fix-tag {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--glass-fill);
+  color: var(--dim);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+/* ---- Navaid search ----------------------------------------------------- */
+
+.navaid-search {
+  display: grid;
+  gap: 8px;
+}
+
+.navaid-input {
+  width: 100%;
+}
+
+.navaid-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.navaid-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.navaid-results li:last-child {
+  border-bottom: 0;
+}
+
+.navaid-type {
+  color: var(--accent-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.navaid-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.navaid-pinned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 9px;
+  border: 1px solid rgba(61, 186, 122, 0.4);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.link-btn,
+.pin-x {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.link-btn {
+  color: var(--accent-text);
+  text-decoration: underline;
+}
+
+.pin-x {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.leaflet-tooltip.efb-tooltip--navaid {
+  border-color: rgba(61, 186, 122, 0.5);
+}
+
+/* ---- VATSIM live ------------------------------------------------------- */
+
+.live-form {
+  margin-bottom: 10px;
+}
+
+.live-status {
+  font-weight: 700;
+}
+
+.live-status.is-live {
+  color: var(--green);
+}
+
+.live-status.is-offline,
+.live-status.is-error {
+  color: var(--red);
+}
+
+.live-status.is-connecting {
+  color: var(--accent-text);
+}
+
+.follow-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dev {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dev.is-off {
+  color: var(--red);
+}
+
+.aircraft-icon {
+  background: none;
+  border: 0;
+}
+
+.aircraft-icon svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  transition: transform 0.4s ease;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
 /* tablet - sidebar becomes a row */
 
 
@@ -1361,4 +1561,12 @@ tbody tr:hover td {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.pin-chip--proc {
+  border-color: rgba(10, 142, 163, 0.5);
+}
+
+.align-start {
+  justify-self: start;
 }

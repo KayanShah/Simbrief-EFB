@@ -8,12 +8,15 @@ import { TopLine } from './components/layout/TopLine'
 import { TABS, panelElementId, tabElementId, type TabId } from './components/layout/tabs'
 import { FuelPanel } from './components/panels/FuelPanel'
 import { OverviewPanel } from './components/panels/OverviewPanel'
-import { RoutePanel } from './components/panels/RoutePanel'
+import { RoutePanel, type NavaidPins } from './components/panels/RoutePanel'
 import { WeightsPanel } from './components/panels/WeightsPanel'
 import { ErrorBanner } from './components/states/ErrorBanner'
 import { FlightLoader } from './components/states/FlightLoader'
 import { LoadingSkeletons } from './components/states/LoadingSkeletons'
 import { useOfp, type OfpState } from './hooks/useOfp'
+import { useVatsimLive, type VatsimLive, type VatsimLiveState } from './hooks/useVatsimLive'
+import type { Navaid } from './lib/navaids'
+import type { Procedure } from './lib/ukNavdata'
 import { loadLastPilotId } from './lib/storage'
 import type { Ofp } from './types/ofp'
 
@@ -21,7 +24,13 @@ import type { Ofp } from './types/ofp'
 
 
 
-const PANELS: Record<TabId, (props: { ofp: Ofp | null }) => ReactNode> = {
+interface PanelProps {
+  ofp: Ofp | null
+  live: VatsimLive
+  navaids: NavaidPins
+}
+
+const PANELS: Record<TabId, (props: PanelProps) => ReactNode> = {
   overview: OverviewPanel,
   route: RoutePanel,
   fuel: FuelPanel,
@@ -46,7 +55,26 @@ function ofpStatusText(state: OfpState): string {
 
 
 
+function liveStatusText(state: VatsimLiveState): string | null {
+  switch (state.status) {
+    case 'idle':
+      return null
+    case 'connecting':
+      return 'VATSIM · CONNECTING'
+    case 'live':
+      return `VATSIM LIVE · ${state.aircraft.callsign}`
+    case 'offline':
+      return 'VATSIM · NOT CONNECTED'
+    case 'error':
+      return 'VATSIM · FEED ERROR'
+  }
+}
+
 export default function App() {
+  // lives up here so tracking keeps going when they switch tabs
+  const live = useVatsimLive()
+  const [pinned, setPinned] = useState<Navaid[]>([])
+  const [procedures, setProcedures] = useState<Procedure[]>([])
   const { state, load, reload, clear } = useOfp()
   const [lastPilotId] = useState(loadLastPilotId)
   const [tab, setTab] = useState<TabId>('overview')
@@ -80,7 +108,7 @@ export default function App() {
 
   return (
     <div className="shell">
-      <TopLine ofpStatus={ofpStatusText(state)} />
+      <TopLine ofpStatus={ofpStatusText(state)} liveStatus={liveStatusText(live.state)} />
       <AppHeader
         generatedAt={ofp?.meta.generatedAt ?? null}
         pilot={
@@ -120,7 +148,7 @@ export default function App() {
             role="tabpanel"
             aria-labelledby={tabElementId(tab)}
           >
-            {state.status === 'loading' ? <LoadingSkeletons /> : <Panel ofp={ofp} />}
+            {state.status === 'loading' ? <LoadingSkeletons /> : <Panel ofp={ofp} live={live} navaids={{ pinned, setPinned, procedures, setProcedures }} />}
           </section>
 
         </main>
