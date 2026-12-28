@@ -1,6 +1,6 @@
 import fullFixture from '../api/__fixtures__/ofp.full.json'
 import type { RawOfp } from '../types/simbrief.raw'
-import { fuelBreakdown } from './fuel'
+import { convertFuel, fuelBreakdown } from './fuel'
 import { mapOfp } from './mapOfp'
 
 const { fuel } = mapOfp(fullFixture as RawOfp)
@@ -20,5 +20,19 @@ describe('fuelBreakdown', () => {
 
   it('returns 0% shares when ramp fuel is missing', () => {
     expect(fuelBreakdown({ ...fuel, ramp: 0 }).every((l) => l.shareOfRamp === 0)).toBe(true)
+  })
+})
+
+describe('convertFuel', () => {
+  const fuel = { unit: 'kg', ramp: 100000, taxi: 500, trip: 80000, contingency: 4000, alternate: 6000, reserve: 3000, extra: 0, takeoff: 99500, landing: 19500 } as const
+
+  it('converts every figure kg -> lbs and back', () => {
+    const lbs = convertFuel(fuel, 'lbs')
+    expect(lbs).toMatchObject({ unit: 'lbs', ramp: 220462, taxi: 1102 })
+    expect(convertFuel(lbs, 'kg').ramp).toBe(100000)
+  })
+
+  it('leaves it alone when already in that unit', () => {
+    expect(convertFuel(fuel, 'kg')).toBe(fuel)
   })
 })

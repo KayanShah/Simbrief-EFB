@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "navdata": "node scripts/build-navdata.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

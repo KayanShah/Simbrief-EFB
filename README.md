@@ -64,13 +64,25 @@ npm run build     # production build
 - **User ID input** with validation (numbers only, up to 7 digits) and a hint on where to find it. Once a plan loads, the form collapses into a User ID chip in the header with **Refresh** and **Change**.
 - **Overview:** callsign, aircraft and registration, origin and destination (ICAO code and airport name) with off/on block times, flight date, scheduled times, time en route (HH:MM), cruise level (initial level and highest step climb), distance and ramp fuel.
 - **Route:** every waypoint from the OFP plotted on a map, with the SID, en-route section, STAR and alternate drawn in different colours. Hover a waypoint for its airway and planned altitude. The filed route string can be copied in one click.
-- **Fuel:** ramp, taxi, trip, contingency, alternate and reserve, each with its share of ramp fuel, in the plan's own units (kg or lbs).
+- **Vertical profile table:** filed altitude and planned IAS (plus Mach up high) at every waypoint, the altitude change into it and the average V/S (+ climb, − descent) over each leg, using SimBrief's leg times (marked ≈ when estimated from distance). Altitudes switch to flight levels at the airport's own transition altitude/level from the OFP, not a fixed 18,000 ft.
+- **Navaid, fix and procedure search:** VORs, NDBs and DMEs worldwide from [OurAirports](https://github.com/davidmegginson/ourairports-data), plus UK RNAV fixes, VORs, NDBs and every UK SID and STAR from the [VATSIM UK Sector File](https://github.com/VATSIM-UK/UK-Sector-File). Search by ident, name, procedure (BPK7F) or airport (EGLL). Duplicate idents are sorted by distance to your route, and any result, including a whole SID/STAR, can be pinned on the route map. The filed SID/STAR gets a one-click button when it's in the UK data.
+- **VATSIM live tracking:** enter a VATSIM CID and the EFB polls the public VATSIM data feed every 5 s (paused while the tab is hidden), plots the aircraft and its trail on the route map, and works out the next fix, distance and ETE, cross track error, distance to go and altitude against the filed profile. The next fix is highlighted in the profile table.
+- **Fuel:** switch between kg and lbs (remembered in the browser); ramp, taxi, trip, contingency, alternate and reserve, each with its share of ramp fuel, in the plan's own units (kg or lbs).
 - **Weights:** ZFW, TOW and LDW against their limits, plus passengers, cargo and payload.
 - **Loading state:** an animated loader with skeleton cards and disabled buttons while fetching.
 - **Error and empty states** for every case (see [Error handling](#error-handling)).
-- **Remembers the last User ID**, so returning pilots see their latest flight straight away.
+- **Remembers the last User ID and VATSIM CID**, so returning pilots see their latest flight straight away.
 - **Status bar** with a live UTC clock, connection status and the OFP's generation time.
 - **Responsive:** sidebar tabs on desktop, a horizontal tab bar and stacked cards on phones.
+
+### Updating the UK navdata
+
+`public/navdata/uk-sector.json` is generated in bulk from the sector file, nothing is entered by hand:
+
+```bash
+git clone --depth 1 https://github.com/VATSIM-UK/UK-Sector-File /tmp/uksf
+npm run navdata -- /tmp/uksf
+```
 
 ## Project structure
 
@@ -145,6 +157,9 @@ src/
 - Loading animation: ["Flight loader"](https://lottiefiles.com/free-animation/flight-loader-lottie-json-animation-kEpRO1MBju) by Weblodge on LottieFiles ([Lottie Simple License](https://lottiefiles.com/page/license)).
 - Tab icons: [Font Awesome Free](https://fontawesome.com) ([CC BY 4.0](https://fontawesome.com/license/free)).
 - Map tiles: Esri World Light Gray Canvas. Map data © OpenStreetMap contributors.
+- Navaids: [OurAirports](https://ourairports.com) data (public domain).
+- UK fixes, navaids, SIDs and STARs: [VATSIM UK Sector File](https://github.com/VATSIM-UK/UK-Sector-File) (GPL-3.0), converted by `scripts/build-navdata.mjs`. For flight simulation only, not for real-world navigation.
+- Live traffic: [VATSIM data feed](https://vatsim.dev).
 - Font: [Inter](https://rsms.me/inter/) via Google Fonts (SIL Open Font License).
 
 ## Use of AI (Artificial Intelligence)

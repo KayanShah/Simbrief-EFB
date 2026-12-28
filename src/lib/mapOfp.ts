@@ -54,6 +54,9 @@ function mapAirport(raw: RawAirport, field: string): Airport {
     name: str(raw.name) ?? '',
     runway: str(raw.plan_rwy),
     position: latLon(raw.pos_lat, raw.pos_long),
+    elevationFt: str(raw.elevation) === null ? null : num(raw.elevation),
+    transitionAltFt: num(raw.trans_alt) > 0 ? num(raw.trans_alt) : null,
+    transitionLevelFt: num(raw.trans_level) > 0 ? num(raw.trans_level) : null,
     metar: str(raw.metar),
     flightCategory: flightCategory(raw.metar_category),
   }

@@ -19,6 +19,9 @@ export interface RawAirport {
   pos_long: RawValue
   metar: RawValue
   metar_category: RawValue
+  elevation?: RawValue
+  trans_alt?: RawValue
+  trans_level?: RawValue
 }
 
 export interface RawFix {
@@ -33,6 +36,13 @@ export interface RawFix {
   // "1" inside a SID/STAR, but not set on the procedure's last fix
   is_sid_star: RawValue
   altitude_feet: RawValue
+  // leg values. older/trimmed plans can leave these out
+  distance?: RawValue
+  time_leg?: RawValue
+  time_total?: RawValue
+  groundspeed?: RawValue
+  ind_airspeed?: RawValue
+  mach?: RawValue
 }
 
 export interface RawNavlog {

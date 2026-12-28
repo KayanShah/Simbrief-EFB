@@ -15,6 +15,10 @@ export interface Airport {
   name: string
   runway: string | null
   position: LatLon | null
+  elevationFt: number | null
+  /** where altimeters go to/from standard. null = not in the plan */
+  transitionAltFt: number | null
+  transitionLevelFt: number | null
   metar: string | null
   flightCategory: FlightCategory | null
 }
@@ -33,6 +37,13 @@ export interface RouteFix {
   segment: RouteSegment
   via: string | null
   altitudeFt: number
+  /** Leg into this fix, straight from the navlog. null when SimBrief left it out. */
+  legDistanceNm: number | null
+  legTimeSec: number | null
+  groundspeedKt: number | null
+  /** planned indicated airspeed and mach at the fix, null when not in the plan */
+  iasKt: number | null
+  mach: number | null
 }
 
 export interface StepClimb {
